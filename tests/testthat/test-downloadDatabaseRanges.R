@@ -1,6 +1,6 @@
 # library(testthat); library(gesel); source("test-downloadDatabaseRanges.R")
 
-test_that("downloadDatabaseRanges works correctly", {
+test_that("downloadDatabaseRanges works correctly (no multipart)", {
     starts <- c(1L, 10L, 30L)
     ends <- c(8L, 15L, 40L)
     output <- downloadDatabaseRanges("9606_set2gene.tsv", starts, ends) # zero-based index with open end.
@@ -19,10 +19,11 @@ test_that("downloadDatabaseRanges works correctly", {
 
     observed <- vector("list", length(starts))
     for (i in seq_along(starts)) {
-        offset <- out.starts[i]
-        observed[[i]] <- output[[i]][(starts[i] - offset + 1):(ends[i] - offset)]
+        expect_lte(out.starts[i], starts[i])
+        expect_gte(out.ends[i], ends[i])
+        expected <- loaded[(starts[i] + 1):ends[i]] # convert to 1-based index with closed end.
+        expect_equal(expected, output[[i]])
     }
-    expect_identical(observed, list(loaded[2:8], loaded[11:15], loaded[31:40])) # convert to 1-based index with closed end.
 
     # Ignores empty ranges.
     empty <- downloadDatabaseRanges("whee", integer(0), integer(0))
