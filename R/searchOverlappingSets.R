@@ -110,8 +110,9 @@ searchOverlappingSets <- function(species, genes, counts.only = TRUE, test.enric
 
 # Provided for back-compatibility.
 #' @export
-findOverlappingSets <- function(species, genes, ..., config = NULL) {
-    x <- searchOverlappingSets(species, genes, ...)
+findOverlappingSets <- function(...) {
+    .Deprecated(new="searchOverlappingSets")
+    x <- searchOverlappingSets(...) 
     colnames(x)[colnames(x) == "which"] <- "genes"
     list(overlap = x, present = attr(x, "present"))
 }

@@ -1,6 +1,6 @@
 Package: gesel
-Version: 1.1.0
-Date: 2026-11-09
+Version: 1.1.1
+Date: 2026-12-14
 Title: Search for Interesting Gene Sets
 License: MIT + file LICENSE
 Description:
@@ -33,4 +33,4 @@ URL: https://github.com/gesel-inc/gesel-R
 BugReports: https://github.com/gesel-inc/gesel-R/issues
 VignetteBuilder: knitr
 Encoding: UTF-8
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
