@@ -31,7 +31,7 @@
 #' If no configuration list is supplied to \pkg{gesel} functions, the default configuration is used.
 #' The default is created by calling \code{newConfig} without any arguments.
 #'
-#' @section Fetching byte ranges
+#' @section Fetching byte ranges:
 #' The \code{fetch.ranges} function should accept three arguments:
 #' \itemize{
 #' \item \code{fname}, the name of a Gesel database file.
